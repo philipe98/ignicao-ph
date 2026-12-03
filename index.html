@@ -1,12 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ignição · PH</title>
+<meta name="description" content="Ignição · PH — o sistema de conteúdo do Philipe: acervo de provocações, pilares e calendário de gravação.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0a0d0f; --card:#11181c; --card2:#161f24; --line:#233037;
     --ember:#2fc7e8; --ember-soft:rgba(47,199,232,.13);
     --text:#eef5f7; --muted:#94a6ae; --dim:#5f7178;
-    --disp:'Avenir Next Condensed','Arial Narrow',system-ui,sans-serif;
+    --disp:'Avenir Next Condensed','Barlow Condensed','Arial Narrow',system-ui,sans-serif;
     --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -127,9 +131,65 @@
   .catbtn:active{transform:scale(.98)}
   .day-panel .actions{margin-top:0}
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
-  /* PERFIS */
-  .user-chip{background:var(--card);border:1px solid var(--line);border-radius:99px;height:30px;padding:0 12px;
-    font-size:12px;color:var(--muted);cursor:pointer;font-weight:600}
+  /* NAVEGAÇÃO */
+  .top-nav{display:flex;gap:8px;align-items:center}
+  .cal-btn.icon{padding:0;width:42px;justify-content:center}
+  .cal-btn:hover{border-color:var(--ember)}
+  @media(max-width:470px){.top-nav{width:100%}.top-nav .cal-btn:not(.icon){flex:1;justify-content:center}}
+
+  /* O PROJETO */
+  .ab-hero{padding:18px 0 6px}
+  .ab-hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(27px,6.6vw,38px);line-height:1.08;
+    text-wrap:balance;margin:8px 0 16px;letter-spacing:-.005em}
+  .ab-hero p{color:var(--muted);font-size:15.5px;line-height:1.6}
+  .ab-hero p b{color:var(--text);font-weight:600}
+  .ab-hero blockquote{margin:22px 0 0;padding:16px 18px;border-left:3px solid var(--ember);background:var(--ember-soft);
+    border-radius:0 12px 12px 0;font-family:var(--disp);font-weight:600;font-size:19px;line-height:1.3}
+  .ab-hero cite{display:block;font-family:var(--body);font-style:normal;font-weight:400;font-size:12px;color:var(--muted);
+    margin-top:8px;letter-spacing:.04em;text-transform:uppercase}
+  .ab-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:26px 0 4px}
+  .ab-nums div{background:var(--card);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+  .ab-nums b{font-family:var(--disp);font-size:30px;line-height:1;color:var(--ember);font-variant-numeric:tabular-nums}
+  .ab-nums span{font-size:11.5px;color:var(--muted);line-height:1.3}
+  @media(max-width:470px){.ab-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .ab-h{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:14px;
+    color:var(--ember);margin:38px 0 12px}
+  .ab-lead{color:var(--muted);font-size:14px;margin:-4px 0 12px}
+  .ab-parts{display:flex;flex-direction:column;gap:10px}
+  .ab-parts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+  .ab-parts span{position:absolute;top:14px;right:16px;font-family:var(--disp);font-weight:700;font-size:26px;color:var(--line)}
+  .ab-parts b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+  .ab-parts p{color:var(--muted);font-size:14px;margin-top:4px;padding-right:24px}
+  .ab-pilares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ab-pilar:last-child:nth-child(odd){grid-column:1/-1}
+  @media(max-width:520px){.ab-pilares{grid-template-columns:1fr}}
+  .ab-pilar{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:12px;padding:14px 16px}
+  .ab-pilar b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.05em;font-size:15.5px;color:var(--pc)}
+  .ab-pilar p{font-size:14px;color:var(--text);margin:6px 0 8px;line-height:1.45}
+  .ab-pilar small{font-size:11.5px;color:var(--dim);line-height:1.4;display:block}
+  .ab-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media(max-width:420px){.ab-cats{grid-template-columns:1fr}}
+  .ab-cat{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+    cursor:pointer;color:var(--text);display:flex;flex-direction:column;gap:4px;transition:.15s;font-family:var(--body)}
+  .ab-cat:hover{border-color:var(--ember)}
+  .ab-cat:active{transform:scale(.98)}
+  .ab-cat b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;font-size:13.5px}
+  .ab-cat i{font-size:13px;color:var(--muted);line-height:1.35}
+  .ab-cat small{font-size:11.5px;color:var(--ember);margin-top:2px}
+  .ab-flow{list-style:none;display:flex;flex-direction:column;gap:0;counter-reset:f}
+  .ab-flow li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ab-flow li:last-child{border-bottom:none}
+  .ab-flow span{flex:0 0 38px;height:38px;border-radius:50%;background:var(--ember-soft);color:var(--ember);
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+  .ab-flow b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+  .ab-flow p{color:var(--muted);font-size:14px;margin-top:2px}
+  .ab-how{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .ab-how li{font-size:14.5px;color:var(--muted);padding-left:14px;border-left:2px solid var(--line)}
+  .ab-how b{color:var(--text);font-weight:600}
+
+  /* ACESSO ÚNICO */
+  .gate-err{color:#fb7185;font-size:13px;min-height:18px;text-align:center;max-width:340px}
   .profile-overlay{position:fixed;inset:0;background:var(--bg);z-index:80;display:flex;flex-direction:column;
     justify-content:center;align-items:center;gap:14px;padding:8vw}
   .profile-overlay h2{font-family:var(--disp);text-transform:uppercase;font-size:24px;letter-spacing:.08em}
@@ -200,11 +260,11 @@
 <div class="wrap">
   <header>
     <div class="brand">Ignição <em>·</em> PH</div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="user-chip" id="userChip" title="Trocar perfil">👤</button>
-      <button class="cal-btn" id="btnDrive" title="Pasta dos vídeos no Drive">📁 Drive</button>
+    <nav class="top-nav" aria-label="Seções">
+      <button class="cal-btn" id="btnAbout">📖 O projeto</button>
       <button class="cal-btn" id="btnCal">📅 Calendário</button>
-    </div>
+      <button class="cal-btn icon" id="btnDrive" title="Pasta dos vídeos no Drive" aria-label="Pasta dos vídeos no Drive">📁</button>
+    </nav>
   </header>
   <div class="stats" id="stats"></div>
   <div id="alert"></div>
@@ -231,6 +291,7 @@
 
   <section id="list" class="hidden"></section>
   <section id="cal" class="hidden"></section>
+  <section id="about" class="hidden" aria-label="O projeto"></section>
 </div>
 
 <script>
@@ -437,27 +498,24 @@ const DATA=[
 ['pov','Grave pelos olhos do INVESTIDOR: o que um olhar frio veria de mais valioso — e de mais frágil — no seu grupo?']
 ];
 
-// Grade editorial semanal: dia da semana → tema + categorias de ignição
-const PLAN={
-  1:{t:'Operação & decisão',cats:['per','ten']},
-  2:{t:'Produto & tecnologia',cats:['tes','tem']},
-  3:{t:'Autoridade & visão',cats:['ceo','mar']},
-  4:{t:'Vida real & bastidor',cats:['pov','col']},
-  5:{t:'Insight da Semana',cats:['sto','liv','tri']},
-  6:{t:'Livre · stories',cats:[]},
-  0:{t:'Livre · stories',cats:[]}
-};
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
-// Pilares oficiais (sistema do Fabiano) + conexão com categorias de ignição
+// Pilares oficiais + conexão com categorias de ignição
 const PILARES={
-  time:{n:'Gestão de Time',s:'Time',c:'#2dd4bf',cats:['per','ten','tri']},
-  pes:{n:'Gestão de Pessoas',s:'Pessoas',c:'#fbbf24',cats:['per','ceo','ten']},
-  uni:{n:'Unity',s:'Unity',c:'#60a5fa',cats:['per','tri','mar']},
-  van:{n:'Vanderle.IA',s:'Vand.IA',c:'#c084fc',cats:['tes','tem']},
-  aut:{n:'Autoridade & Eventos',s:'Autoridade',c:'#fb7185',cats:['ceo','mar','tes','tem']},
-  vida:{n:'Vida Real',s:'Vida real',c:'#4ade80',cats:['pov','col']},
-  ins:{n:'Insight da Semana',s:'Insight',c:'#facc15',cats:['sto','liv','tri']}
+  time:{n:'Gestão de Time',s:'Time',c:'#2dd4bf',cats:['per','ten','tri'],
+    d:'Como um time pequeno toca mais de uma empresa: delegar, matar reunião inútil, rituais que economizam tempo e agentes de IA trabalhando junto do escritório.'},
+  pes:{n:'Gestão de Pessoas',s:'Pessoas',c:'#fbbf24',cats:['per','ceo','ten'],
+    d:'Contratar, dar feedback, promover e demitir — sempre com um caso real, nunca com teoria de RH.'},
+  uni:{n:'Unity',s:'Unity',c:'#60a5fa',cats:['per','tri','mar'],
+    d:'Bastidor da transportadora: decisões de operação, erros corrigidos, o frete difícil do mês e o que o cliente compra além do frete.'},
+  van:{n:'Vanderle.IA',s:'Vand.IA',c:'#c084fc',cats:['tes','tem'],
+    d:'A IA da logística por dentro: o que ela resolve de verdade, o que o motorista ensinou ao produto e o que se aprende construindo.'},
+  aut:{n:'Autoridade & Eventos',s:'Autoridade',c:'#fb7185',cats:['ceo','mar','tes','tem'],
+    d:'Visão sobre o setor: teses que ele defende, verdades do transporte que só se falam em mesa fechada e bastidor de eventos.'},
+  vida:{n:'Vida Real',s:'Vida real',c:'#4ade80',cats:['pov','col'],
+    d:'O empresário fora da empresa: rotina sem filtro, família, fé, a pelada de quarta e de onde ele vem.'},
+  ins:{n:'Insight da Semana',s:'Insight',c:'#facc15',cats:['sto','liv','tri'],
+    d:'O fechamento da semana: o que aprendeu, leu, errou ou mediu — e o que vira padrão a partir de agora.'}
 };
 // Banco de ideias por pilar — gerado pela IA do projeto (rev. 2026-08-11).
 // Amplo por design: ideias, não roteiros. Cada item: [pilar, tipo ('t'=tema | 'i'=ignição), texto]
@@ -569,24 +627,13 @@ const IDEIAS=[
   ['ins','i','Qual conversa, número ou incômodo desta semana vira conteúdo?']
 ];
 const STATUS=['Planejado','Gravado','Editado','Publicado'];
-const USERS=['PH','Rodrigo','Fabiano'];
 const DRIVE_URL='https://drive.google.com/drive/folders/1iaJZ6OW2753g2zBYT2QKSwYuaUemHdHx'; // pasta oficial dos vídeos — vale para todo mundo
-
-// ————— SUPABASE (agenda compartilhada) —————
-// Cole aqui os 2 valores do seu projeto (Settings → API no painel do Supabase).
-// A "anon key" é pública por design (protegida por Row Level Security no banco),
-// então pode ficar aqui no front-end sem problema — diferente do token do GitHub.
-const SUPA_URL='https://sqoxidolxjmifziahfsz.supabase.co';
-const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNxb3hpZG9seGptaWZ6aWFoZnN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY4MjUyMzksImV4cCI6MjEwMjQwMTIzOX0.p7RVDFYNUNA25IzGXAhK3NsoYenzjjlToTUbaxetGuw';
-const AGENDA_ENDPOINT=SUPA_URL+'/rest/v1/agenda';
 
 const K='ignicao-ph-v1';
 let S=JSON.parse(localStorage.getItem(K)||'{"used":[],"fav":[]}');
 S.days=S.days||{};
 for(const k in S.days){if(S.days[k]===true)S.days[k]={st:1}}
 S.ideas=S.ideas||[];
-S.del=S.del||[];
-S.user=S.user||null;
 const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 let filter=null, cur=-1, showUsed=false, view='all';
@@ -630,10 +677,10 @@ function draw(){
 function renderList(){
   let h='';
   if(S.ideas.length&&!filter){
-    h+=`<div class="group-h" style="color:#4ade80">💡 Ideias do time<small>${S.ideas.length}</small></div><div class="rows">`;
+    h+=`<div class="group-h" style="color:#4ade80">💡 Suas ideias<small>${S.ideas.length}</small></div><div class="rows">`;
     S.ideas.forEach((id,ix)=>{
       h+=`<div class="row" style="border-left-color:#4ade80" tabindex="0">
-        <div class="body"><p>${esc(id.txt)}</p><div class="by">por ${esc(id.by)} · ${esc(id.dt)}${id.cat?` · sugerida para ${CATS[id.cat]?CATS[id.cat].n:esc(id.cat)}`:''}</div></div>
+        <div class="body"><p>${esc(id.txt)}</p><div class="by">${esc(id.dt)}${id.cat?` · sugerida para ${CATS[id.cat]?CATS[id.cat].n:esc(id.cat)}`:''}</div></div>
         <span class="m" data-del="${ix}" style="cursor:pointer;padding:4px 6px">✕</span></div>`;
     });
     h+=`</div>`;
@@ -663,13 +710,76 @@ function setView(v){
   $('tabDraw').classList.toggle('on',v==='draw');
   $('tabAll').classList.toggle('on',v==='all');
   $('btnCal').classList.toggle('on',v==='cal');
-  document.querySelector('.tabs').classList.toggle('hidden',v==='cal');
-  document.querySelector('.chipwrap').classList.toggle('hidden',v==='cal');
+  $('btnAbout').classList.toggle('on',v==='about');
+  const side=v==='cal'||v==='about';
+  document.querySelector('.tabs').classList.toggle('hidden',side);
+  document.querySelector('.chipwrap').classList.toggle('hidden',side);
+  $('stats').classList.toggle('hidden',side);
   $('stage').classList.toggle('hidden',v!=='draw');
   listEl.classList.toggle('hidden',v!=='all');
   $('cal').classList.toggle('hidden',v!=='cal');
+  $('about').classList.toggle('hidden',v!=='about');
+  fab.classList.toggle('hidden',v==='about');
   if(v==='all')renderList();
   if(v==='cal')renderCal();
+  if(v==='about')renderAbout();
+}
+// ————— O PROJETO: a página que explica o método para quem chega agora —————
+const FLUXO=[
+  ['📝','Planejar','Escolhe o pilar do dia e marca algumas ideias do banco. Não é roteiro: são pontos de partida.'],
+  ['🎬','Gravar','Quem grava escolhe uma das ideias na hora e fala. A ignição é a faísca; a fala é dele.'],
+  ['◆','Editar','O vídeo bruto vai para o Drive e o link fica no card do dia. Editado vira reserva pronta.'],
+  ['✓','Publicar','Publicado fecha o ciclo. O calendário mostra a semana inteira de relance.']
+];
+function renderAbout(){
+  const nIdeias=IDEIAS.length;
+  const cats=Object.entries(CATS).map(([k,c])=>({k,...c,q:DATA.filter(d=>d[0]===k).length})).sort((a,b)=>b.q-a.q);
+  $('about').innerHTML=`
+  <div class="ab-hero">
+    <div class="mode">O projeto</div>
+    <h1>Um sistema para transformar a rotina de um empresário de logística em conteúdo gravado toda semana.</h1>
+    <p>O princípio é <b>documentar, não performar</b>. Em vez de inventar post, o Philipe parte de uma provocação — uma pergunta, uma tese, uma frase de outro líder — e responde com o que viveu naquela semana. A plataforma guarda as provocações, organiza a semana e acompanha cada vídeo até ser publicado.</p>
+    <blockquote>“Empreendedor de logística que fala como gente que opera, não como executivo de slide.”<cite>Tom de voz do projeto</cite></blockquote>
+  </div>
+  <div class="ab-nums">
+    <div><b>${DATA.length}</b><span>ignições no acervo</span></div>
+    <div><b>${Object.keys(CATS).length}</b><span>formatos de provocação</span></div>
+    <div><b>${Object.keys(PILARES).length}</b><span>pilares de conteúdo</span></div>
+    <div><b>${nIdeias}</b><span>ideias no banco dos pilares</span></div>
+  </div>
+
+  <h2 class="ab-h">As três peças</h2>
+  <div class="ab-parts">
+    <div><span>01</span><b>Acervo de ignições</b><p>Provocações curtas, cada uma com uma frase de abertura pronta e, quando faz sentido, um “gancho pro seu mundo” que liga a ideia à logística. Pode ler tudo ou pedir uma ao acaso em “Me provoca”.</p></div>
+    <div><span>02</span><b>Pilares</b><p>Sete temas fixos que equilibram a comunicação: empresa, produto, gente, setor e vida pessoal. Cada pilar tem um banco de ideias escrito para ele.</p></div>
+    <div><span>03</span><b>Calendário</b><p>A semana planejada dia a dia. De segunda a sexta, um pilar por dia; sábado e domingo ficam livres para stories.</p></div>
+  </div>
+
+  <h2 class="ab-h">Os sete pilares</h2>
+  <div class="ab-pilares">${Object.values(PILARES).map(p=>`
+    <div class="ab-pilar" style="--pc:${p.c}"><b>${p.n}</b><p>${p.d}</p>
+      <small>${IDEIAS.filter(x=>PILARES[x[0]]===p).length} ideias · puxa ignições de ${p.cats.map(c=>CATS[c].n).join(', ')}</small></div>`).join('')}
+  </div>
+
+  <h2 class="ab-h">Os formatos de provocação</h2>
+  <p class="ab-lead">Cada formato abre o vídeo de um jeito. A frase em itálico é como ele começa a falar.</p>
+  <div class="ab-cats">${cats.map(c=>`
+    <button class="ab-cat" data-c="${c.k}"><b>${c.n}</b><i>${c.pre}</i><small>${c.q} ignições →</small></button>`).join('')}
+  </div>
+
+  <h2 class="ab-h">Do planejamento ao post</h2>
+  <ol class="ab-flow">${FLUXO.map(([ic,t,d])=>`<li><span>${ic}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>
+
+  <h2 class="ab-h">Como explorar</h2>
+  <ul class="ab-how">
+    <li><b>🎲 Me provoca</b> sorteia uma ignição; toque no cartão para o modo foco, como se fosse gravar.</li>
+    <li><b>📅 Calendário → Planejar a semana</b> mostra o assistente: pilar do dia e ideias sugeridas.</li>
+    <li><b>+ Ideia</b> acrescenta uma provocação nova ao acervo.</li>
+    <li>Tudo o que você marcar fica salvo só neste aparelho — pode testar à vontade.</li>
+  </ul>
+  <div class="actions" style="margin-top:26px"><button class="act draw" id="abGo">🎲 Começar pelo acervo</button></div>`;
+  $('about').querySelectorAll('.ab-cat').forEach(b=>b.onclick=()=>{filter=b.dataset.c;renderChips();setView('all');window.scrollTo({top:0})});
+  $('abGo').onclick=()=>{setView('all');window.scrollTo({top:0})};
 }
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function weekScore(){
@@ -689,7 +799,7 @@ function renderCal(){
     <div class="actions" style="margin:0 0 10px">
       <button class="act draw" id="wizBtn">📋 Planejar a semana</button>
     </div>
-    <div class="cal-streak" id="syncBar" style="margin-bottom:14px">${syncBarHTML()}</div>
+    <div class="cal-streak" style="margin-bottom:14px">💾 O planejamento fica salvo neste aparelho.</div>
     <div class="cal-grid">`;
   for(const w of ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'])h+=`<div class="cal-wd">${w}</div>`;
   for(let i=0;i<start;i++)h+=`<div></div>`;
@@ -713,7 +823,6 @@ function renderCal(){
   $('calPrev').onclick=()=>{calRef=new Date(y,m-1,1);renderCal()};
   $('calNext').onclick=()=>{calRef=new Date(y,m+1,1);renderCal()};
   const wb=$('wizBtn'); if(wb)wb.onclick=planWeek;
-  wireSyncBar();
   $('cal').querySelectorAll('.cal-d').forEach(el=>el.onclick=()=>dayPanel(el.dataset.k));
 }
 // Banco de ideias: sorteia mix de temas (💡) e ignições (🔥) escritos para o pilar
@@ -808,23 +917,23 @@ function planWeek(){
     wiz.querySelector('#wz-x').onclick=closeWiz;
     wiz.querySelector('#wz-save').onclick=()=>{
       plano.forEach(p=>{if(p&&p.p){const old=S.days[p.k]||{};
-        S.days[p.k]={...old,p:p.p,sug:p.sug||[],st:old.st!==undefined?old.st:0,t:old.st>=1?old.t:'',by:S.user||old.by||null};}});
-      save();publicar();kill();renderCal();renderAlert();
+        S.days[p.k]={...old,p:p.p,sug:p.sug||[],st:old.st!==undefined?old.st:0,t:old.st>=1?old.t:''};}});
+      save();kill();renderCal();renderAlert();
     };
   };
   start();
 }
 function dayPanel(k,mode){
   const a=S.days[k]||{};
-  let sel={p:a.p||null,sug:(a.sug||(a.t?[a.t]:[])).slice(),t:a.t||'',st:a.st!==undefined?a.st:0,by:a.by||null,video:a.video||''};
-  let md=mode||((S.user==='PH'&&sel.p&&sel.sug.length&&sel.st===0)?'rec':'plan');
+  let sel={p:a.p||null,sug:(a.sug||(a.t?[a.t]:[])).slice(),t:a.t||'',st:a.st!==undefined?a.st:0,video:a.video||''};
+  let md=mode||((sel.p&&sel.sug.length&&sel.st===0)?'rec':'plan');
   let clean=JSON.stringify(sel);
   const [yy,mm,dd]=k.split('-');
   const scrim=document.createElement('div');scrim.className='scrim';
   const panel=document.createElement('div');panel.className='day-panel';
   let bank=[], excl=[];
   if(sel.p){bank=bancoIdeias(sel.p,4,[]);excl=[...bank];}
-  const persist=extra=>{S.days[k]={...a,p:sel.p,sug:sel.sug,t:sel.t,st:sel.st,by:sel.by,video:sel.video,...(extra||{})};save();clean=JSON.stringify(sel);publicar();};
+  const persist=extra=>{S.days[k]={...a,p:sel.p,sug:sel.sug,t:sel.t,st:sel.st,video:sel.video,...(extra||{})};save();clean=JSON.stringify(sel);};
   const render=()=>{
     const pil=sel.p?PILARES[sel.p]:null;
     const hasPlan=!!(sel.p&&sel.sug.length);
@@ -859,7 +968,7 @@ function dayPanel(k,mode){
         <button class="act" id="dpClear" style="flex:.6">🗑</button>
       </div>`:`<div class="cats">Escolha o pilar do dia para planejar.</div>`}`;
     const recBody=`
-      ${pil?`<div class="cats" style="color:${pil.c};font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${pil.n}${sel.by?` · agenda por ${esc(sel.by)}`:''}</div>`:''}
+      ${pil?`<div class="cats" style="color:${pil.c};font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${pil.n}</div>`:''}
       <div class="cats">🎬 Sugestões pra gravar — escolha uma:</div>
       <div>${sel.sug.map((s,ix)=>`<div class="sug ${sel.t===s?'on':''}" data-pk="${ix}">${sel.t===s?'🎥 ':''}${esc(s)}</div>`).join('')||'<div class="cats">Sem sugestões ainda — use a aba Planejar.</div>'}</div>
       <input class="tema-sel" id="recLivre" placeholder="✍️ ou grave outra ideia…" value="${esc(sel.t&&!sel.sug.includes(sel.t)?sel.t:'')}">
@@ -898,155 +1007,21 @@ function dayPanel(k,mode){
     const sv=panel.querySelector('#dpSave'); if(sv)sv.onclick=()=>{
       const lv=panel.querySelector('#dpLivre');
       if(lv&&lv.value.trim()&&!sel.sug.includes(lv.value.trim()))sel.sug=[...sel.sug,lv.value.trim()];
-      persist({by:S.user||sel.by});close();renderCal();renderAlert()};
+      persist();close();renderCal();renderAlert()};
     const vd=panel.querySelector('#dpVideo'); if(vd)vd.onchange=()=>{sel.video=vd.value.trim();persist();renderCal();render()};
     const dn=panel.querySelector('#recDone'); if(dn)dn.onclick=()=>{
       const rl=panel.querySelector('#recLivre'); if(rl&&rl.value.trim())sel.t=rl.value.trim();
       if(!sel.t){alert('Escolha uma sugestão (ou escreva a sua) antes de marcar como gravada.');return}
       sel.st=Math.max(sel.st,1);persist();renderCal();renderAlert();render()};
     const cl=panel.querySelector('#dpClear'); if(cl)cl.onclick=()=>{
-      if(!confirm('Apagar o planejamento deste dia? (some da agenda oficial de todo mundo)'))return;
-      delete S.days[k];(S.del=S.del||[]).push(k);save();publicar();close();renderCal();renderAlert()};
+      if(!confirm('Apagar o planejamento deste dia? '))return;
+      delete S.days[k];save();close();renderCal();renderAlert()};
   };
   const close=()=>{scrim.remove();panel.remove()};
   scrim.onclick=()=>{if(JSON.stringify(sel)!==clean&&!confirm('Fechar sem salvar as mudanças?'))return;close()};
   document.body.append(scrim,panel);
   render();
 }
-// ————— AGENDA OFICIAL COMPARTILHADA —————
-// Fonte única: uma linha (id=1) na tabela "agenda" do Supabase. Todo aparelho lê ao abrir
-// e escreve direto — sem token, sem modo leitura. Todos veem o mesmo planejamento.
-let syncInfo={state:'conectando…',at:null,rev:S.lastRev||0};
-function sanitizeDay(d){
-  if(!d||typeof d!=='object'||!PILARES[d.p])return null;
-  const st=Math.min(3,Math.max(0,parseInt(d.st,10)||0));
-  const sug=Array.isArray(d.sug)?d.sug.filter(s=>typeof s==='string'&&s.trim()).map(s=>s.trim()).slice(0,20):[];
-  return {p:d.p,st,sug,t:typeof d.t==='string'?d.t:'',by:typeof d.by==='string'?d.by.slice(0,40):null,video:typeof d.video==='string'?d.video:''};
-}
-function sanitizeAgenda(a){
-  const out={days:{},ideas:[],rev:parseInt(a&&a.rev,10)||0,updatedAt:(a&&typeof a.updatedAt==='string')?a.updatedAt:null,by:(a&&typeof a.by==='string')?a.by.slice(0,40):null};
-  for(const k of Object.keys((a&&a.days)||{})){
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;
-    const d=sanitizeDay(a.days[k]); if(d)out.days[k]=d;
-  }
-  out.ideas=(Array.isArray(a&&a.ideas)?a.ideas:[]).filter(i=>i&&typeof i.txt==='string'&&i.txt.trim())
-    .map(i=>({txt:i.txt,cat:CATS[i.cat]?i.cat:null,by:typeof i.by==='string'?i.by.slice(0,40):'?',dt:typeof i.dt==='string'?i.dt.slice(0,10):''}));
-  return out;
-}
-function mergeDays(baseDays,mineDays){ // união campo a campo — nunca perde dado
-  const out={...baseDays};
-  for(const k of Object.keys(mineDays||{})){
-    const inc=sanitizeDay(mineDays[k]); if(!inc)continue;
-    const loc=out[k];
-    if(!loc){out[k]=inc;continue}
-    out[k]={...loc,
-      p:(inc.st>(loc.st||0)?inc.p:loc.p||inc.p),
-      st:Math.max(loc.st||0,inc.st),
-      sug:[...(loc.sug||[]),...(inc.sug||[]).filter(s=>!(loc.sug||[]).includes(s))],
-      t:loc.t||inc.t, video:loc.video||inc.video, by:loc.by||inc.by};
-  }
-  return out;
-}
-function mergeIdeas(base,mine){
-  const have=new Set(base.map(i=>i.txt));
-  return [...base,...(mine||[]).filter(i=>i&&i.txt&&!have.has(i.txt))];
-}
-// ————— LOGIN (Supabase Auth): 3 contas fixas do time, sem cadastro aberto —————
-const CONTAS={PH:'ph@ignicao.ph',Fabiano:'fabiano@ignicao.ph',Rodrigo:'rodrigo@ignicao.ph'};
-const supaHeaders=()=>({apikey:SUPA_KEY,Authorization:'Bearer '+((S.auth&&S.auth.access)||SUPA_KEY)});
-async function authLogin(nome,senha){
-  const r=await fetch(SUPA_URL+'/auth/v1/token?grant_type=password',{method:'POST',
-    headers:{apikey:SUPA_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({email:CONTAS[nome],password:senha})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok){
-    if(j.error_code==='email_not_confirmed')throw new Error('Conta criada, mas ainda não liberada no painel do Supabase — checklist SEGURANCA.md no repositório.');
-    throw new Error('Senha incorreta.');
-  }
-  S.auth={access:j.access_token,refresh:j.refresh_token,exp:Math.floor(Date.now()/1000)+(j.expires_in||3600)-60,email:CONTAS[nome]};
-  S.user=nome;save();
-  return true;
-}
-async function authRefresh(){
-  if(!S.auth)return false;
-  if(S.auth.exp>Math.floor(Date.now()/1000))return true;
-  try{
-    const r=await fetch(SUPA_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
-      headers:{apikey:SUPA_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({refresh_token:S.auth.refresh})});
-    if(!r.ok)throw 0;
-    const j=await r.json();
-    S.auth={access:j.access_token,refresh:j.refresh_token,exp:Math.floor(Date.now()/1000)+(j.expires_in||3600)-60,email:S.auth.email};
-    save();return true;
-  }catch(e){delete S.auth;save();return false}
-}
-function authLogout(){delete S.auth;S.user=null;save();$('userChip').textContent='👤';loginScreen();}
-async function fetchAgenda(){
-  try{
-    await authRefresh();
-    const r=await fetch(AGENDA_ENDPOINT+'?id=eq.1&select=data',{headers:supaHeaders()});
-    if(!r.ok)throw 0;
-    const rows=await r.json();
-    const data=(Array.isArray(rows)&&rows[0]&&rows[0].data)?rows[0].data:{days:{},ideas:[],rev:0};
-    return {agenda:sanitizeAgenda(data)};
-  }catch(e){return null}
-}
-function applyRemote(agenda){
-  if(agenda.rev<1){ // ninguém publicou ainda — mantém o local deste aparelho
-    syncInfo={state:'pronto — salve algo para começar',at:agenda.updatedAt,rev:agenda.rev};
-    return;
-  }
-  // União com o remoto — nunca sobrescreve dado local que ainda não subiu.
-  let d2=mergeDays(agenda.days,S.days);
-  (S.del||[]).forEach(k=>delete d2[k]);
-  S.days=d2;
-  S.ideas=mergeIdeas(agenda.ideas,S.ideas);
-  S.lastRev=agenda.rev;save();
-  syncInfo={state:'✅ sincronizado',at:agenda.updatedAt,rev:agenda.rev};
-}
-async function syncNow(){
-  const got=await fetchAgenda();
-  if(!got){syncInfo.state='sem conexão — mostrando a cópia deste aparelho';renderSyncBar();return}
-  applyRemote(got.agenda);
-  if(view==='cal')renderCal();else if(view==='all')renderList();
-  stats();renderAlert();renderSyncBar();
-}
-let pubTimer=null;
-function publicar(){clearTimeout(pubTimer);pubTimer=setTimeout(doPublish,800);}
-async function doPublish(retry){
-  syncInfo.state='publicando…';renderSyncBar();
-  const got=await fetchAgenda();
-  const base=(got&&got.agenda.rev>=1)?got.agenda:{days:{},ideas:[],rev:got?got.agenda.rev:0};
-  const days=mergeDays(base.days,S.days);
-  (S.del||[]).forEach(k=>delete days[k]);
-  const ideas=mergeIdeas(base.ideas,S.ideas);
-  const rev=(base.rev||0)+1;
-  const data={days,ideas,rev,updatedAt:new Date().toISOString(),by:S.user||null};
-  try{
-    const r=await fetch(AGENDA_ENDPOINT,{method:'POST',
-      headers:{...supaHeaders(),'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
-      body:JSON.stringify({id:1,data})});
-    if(r.status===409&&!retry)return doPublish(true);
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    S.days=days;S.ideas=ideas;S.del=[];S.lastRev=rev;save();
-    syncInfo={state:'✅ sincronizado',at:data.updatedAt,rev};
-  }catch(e){
-    syncInfo.state='⚠️ falha ao publicar — mudanças guardadas neste aparelho';
-    if(/401|403|404/.test(String(e)))alert('Não consegui publicar. Confira se SUPA_URL e SUPA_KEY estão corretos e se as permissões (RLS) da tabela permitem escrita.');
-  }
-  renderSyncBar();
-  if(view==='cal')renderCal();
-  renderAlert();
-}
-const fmtHora=iso2=>{try{const d=new Date(iso2);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){return''}};
-function syncBarHTML(){
-  return `☁️ <b>Agenda oficial</b> · ${syncInfo.state}${syncInfo.at?` · ${fmtHora(syncInfo.at)}`:''}
-    <button class="wiz-skip" id="syncRefresh">🔄 atualizar</button>`;
-}
-function wireSyncBar(){
-  const r=$('syncRefresh'); if(r)r.onclick=()=>{syncInfo.state='atualizando…';renderSyncBar();syncNow()};
-}
-function renderSyncBar(){const el=$('syncBar'); if(el){el.innerHTML=syncBarHTML();wireSyncBar();}}
 // Acesso ao Drive: usa o link oficial (DRIVE_URL) ou o configurado neste aparelho (S.drive)
 const driveUrl=()=>DRIVE_URL||S.drive||'';
 $('btnDrive').onclick=()=>{
@@ -1090,39 +1065,6 @@ cardEl.onclick=()=>{if(cur<0)return;
   o.onclick=()=>o.remove();document.body.appendChild(o);};
 cardEl.onkeydown=e=>{if(e.key==='Enter')cardEl.onclick()};
 
-// Perfis
-// Tela de login: 3 contas fixas — sem senha não entra, e não existe cadastro
-function loginScreen(){
-  if(document.querySelector('.profile-overlay'))return;
-  const o=document.createElement('div');o.className='profile-overlay';
-  let nome=null;
-  const paint=()=>{
-    o.innerHTML=`<h2>Ignição · PH</h2><p>${nome?`Senha de <b>${nome}</b>:`:'Quem está aí? Só o time entra.'}</p>
-      ${nome?`<input type="password" id="lgSenha" class="tema-sel" style="max-width:340px;text-align:center;font-size:18px" autocomplete="current-password">
-        <div id="lgErro" style="color:#fb7185;font-size:13px;min-height:18px;text-align:center;max-width:340px"></div>
-        <button class="pbtn" id="lgEntrar">Entrar</button>
-        <button class="wiz-skip" id="lgVoltar">← trocar usuário</button>`
-      :Object.keys(CONTAS).map(n=>`<button class="pbtn" data-n="${n}">${n}</button>`).join('')}`;
-    o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{nome=b.dataset.n;paint();const i=o.querySelector('#lgSenha');if(i)i.focus()});
-    const vt=o.querySelector('#lgVoltar'); if(vt)vt.onclick=()=>{nome=null;paint()};
-    const et=o.querySelector('#lgEntrar'), inp=o.querySelector('#lgSenha');
-    const go=async()=>{
-      const err=o.querySelector('#lgErro');err.textContent='';et.textContent='Entrando…';
-      try{
-        await authLogin(nome,inp.value);
-        o.remove();
-        $('userChip').textContent='👤 '+S.user;
-        renderAlert();syncNow();
-      }catch(e){et.textContent='Entrar';err.textContent=e.message||'Não deu — tente de novo.'}
-    };
-    if(et)et.onclick=go;
-    if(inp)inp.onkeydown=e=>{if(e.key==='Enter')go()};
-  };
-  paint();
-  document.body.appendChild(o);
-}
-$('userChip').onclick=()=>{if(S.auth){if(confirm(`Sair da conta de ${S.user}?`))authLogout()}else loginScreen()};
-
 // Ideias do time
 const fab=document.createElement('button');fab.className='idea-fab';fab.textContent='+ Ideia';
 fab.onclick=()=>{
@@ -1140,8 +1082,8 @@ fab.onclick=()=>{
     const txt=md.querySelector('#ideaTxt').value.trim();
     if(!txt)return;
     const d=new Date();
-    S.ideas.unshift({txt,cat:md.querySelector('#ideaCat').value||null,by:S.user||'?',dt:`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`});
-    save();publicar();close();setView('all');
+    S.ideas.unshift({txt,cat:md.querySelector('#ideaCat').value||null,dt:`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`});
+    save();close();setView('all');
   };
 };
 document.body.appendChild(fab);
@@ -1156,22 +1098,58 @@ addEventListener('resize',arrowCheck);
 function reloadState(raw){
   try{S=JSON.parse(raw||localStorage.getItem(K)||'{"used":[],"fav":[]}')}catch(e){return}
   S.days=S.days||{};for(const k in S.days){if(S.days[k]===true)S.days[k]={st:1}}
-  S.ideas=S.ideas||[];S.used=S.used||[];S.fav=S.fav||[];S.del=S.del||[];S.user=S.user||null;
+  S.ideas=S.ideas||[];S.used=S.used||[];S.fav=S.fav||[];
   if(view==='cal')renderCal();else if(view==='all')renderList();
   stats();renderAlert();
 }
 addEventListener('storage',e=>{if(e.key===K)reloadState(e.newValue)});
 addEventListener('pageshow',e=>{if(e.persisted)reloadState()});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
-renderChips();draw();arrowCheck();renderAlert();
-if(S.auth){
-  $('userChip').textContent='👤 '+(S.user||'');
-  authRefresh().then(ok=>{if(ok)syncNow();else loginScreen()});
-}else loginScreen();
-// Semana ativa? Abre direto na agenda — é o que o time vem consultar
-(()=>{const now=new Date(),dow=now.getDay()||7,mon=new Date(now);mon.setDate(now.getDate()-(dow-1));
+$('btnAbout').onclick=()=>{setView(view==='about'?'all':'about');window.scrollTo({top:0})};
+
+// ————— ACESSO ÚNICO —————
+// Um código só, igual para todos — sem contas, sem cadastro. O código não fica no
+// fonte: só o hash SHA-256. É uma porta contra visita casual, não um cofre: o site é estático.
+const ACESSO_HASH='4738715c679e7b8bedbc3611b155e8cab3e8690fb1ddf39493d0fcb3e4c7bea4';
+const ACESSO_KEY='ignicao-ph-acesso';
+const normCodigo=t=>String(t||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ\s]/g,'');
+async function sha256(t){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function acessoLiberado(){try{return localStorage.getItem(ACESSO_KEY)===ACESSO_HASH}catch(e){return false}}
+function gateScreen(onOk){
+  const o=document.createElement('div');o.className='profile-overlay';
+  o.innerHTML=`<div class="brand" style="font-size:18px">Ignição <em>·</em> PH</div>
+    <p>O sistema de conteúdo do Philipe.<br>Digite o código de acesso.</p>
+    <input type="password" id="gtCodigo" class="tema-sel" style="max-width:340px;text-align:center;font-size:18px"
+      autocomplete="current-password" aria-label="Código de acesso" placeholder="código de acesso">
+    <div class="gate-err" id="gtErro" role="alert"></div>
+    <button class="pbtn" id="gtEntrar">Entrar</button>`;
+  document.body.appendChild(o);
+  const inp=o.querySelector('#gtCodigo'), btn=o.querySelector('#gtEntrar'), err=o.querySelector('#gtErro');
+  const go=async()=>{
+    err.textContent='';
+    let h='';
+    try{h=await sha256(normCodigo(inp.value))}catch(e){err.textContent='Este navegador não abriu a verificação. Tente pelo Chrome ou Safari.';return}
+    if(h!==ACESSO_HASH){err.textContent='Código incorreto.';inp.select();return}
+    try{localStorage.setItem(ACESSO_KEY,h)}catch(e){}
+    o.remove();onOk();
+  };
+  btn.onclick=go;
+  inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  inp.focus();
+}
+
+function iniciar(){
+  renderChips();draw();arrowCheck();renderAlert();
+  // Primeira visita: abre "O projeto". Semana planejada: abre a agenda. Senão, o acervo.
+  let viu=false; try{viu=localStorage.getItem('ignicao-ph-viu-projeto')==='1';localStorage.setItem('ignicao-ph-viu-projeto','1')}catch(e){}
+  if(!viu){setView('about');return}
+  const now=new Date(),dow=now.getDay()||7,mon=new Date(now);mon.setDate(now.getDate()-(dow-1));
   for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);
     if(S.days[iso(d)]){setView('cal');return}}
-  setView('all');})();
+  setView('all');
+}
+if(acessoLiberado())iniciar();else gateScreen(iniciar);
 </script>
